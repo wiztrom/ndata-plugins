@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wiztrom/ndata",
+  "title": "nData",
+  "description": "Extract data from public social posts. Requires nData OAuth in Codex CLI or Claude Code.",
+  "version": "0.1.1",
+  "websiteUrl": "https://ndata.io/agents",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.ndata.io/mcp"
+    }
+  ]
+}
