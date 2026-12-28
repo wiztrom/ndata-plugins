@@ -1,0 +1,15 @@
+{
+  "name": "ndata-plugins",
+  "owner": {
+    "name": "nData"
+  },
+  "plugins": [
+    {
+      "name": "ndata",
+      "version": "0.1.0",
+      "description": "Preview credit costs and extract structured data from public social posts using a connected nData account.",
+      "source": "./plugins/ndata"
+    }
+  ],
+  "description": "Skills for previewing credit costs and extracting public social posts with a connected nData account."
+}

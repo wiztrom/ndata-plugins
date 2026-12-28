@@ -1,0 +1,17 @@
+{
+  "name": "ndata-plugins",
+  "plugins": [
+    {
+      "name": "ndata",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ndata"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

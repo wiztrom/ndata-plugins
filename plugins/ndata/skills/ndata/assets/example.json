@@ -1,0 +1,27 @@
+{
+  "description": "Offline example only. The preview checks the request. The simulated output illustrates a separate completed job. No media was fetched.",
+  "endpoint": "/v1/extractions/preview",
+  "preview": {
+    "kind": "job",
+    "request": {
+      "url": "https://www.youtube.com/watch?v=NDataSample",
+      "prompt": "Extract the announced title. Use null if absent.",
+      "output": {
+        "format": "json",
+        "schema": {
+          "type": "object",
+          "properties": {"title": {"type": ["string", "null"]}},
+          "required": ["title"],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "result": {
+    "simulated": true,
+    "message": "Sample data only. No source content was fetched or processed.",
+    "format": "json",
+    "schema_version": null,
+    "output": {"title": "Open Studio Night"}
+  }
+}

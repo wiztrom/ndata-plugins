@@ -1,0 +1,10 @@
+{
+  "name": "ndata",
+  "version": "0.1.0",
+  "description": "Preview credit costs and extract structured data from public social posts using a connected nData account.",
+  "author": {
+    "name": "nData"
+  },
+  "homepage": "https://ndata.io/agents",
+  "repository": "https://github.com/wiztrom/ndata-plugins"
+}
