@@ -63,7 +63,8 @@ These integrations use a separately configured MCP server or the [HTTP workflow]
 | --- | --- |
 | Gemini CLI | Run `gemini extensions install https://github.com/wiztrom/ndata-plugins` and try `/ndata:check` with MCP configured. |
 | Cursor and Grok Build | The repository includes a Cursor plugin manifest and a portable skill. Use the local MCP setup below. |
-| OpenClaw and Hermes Agent | Install the [ndata skill folder](skills/ndata) in your agent's skills directory and connect your own scoped tools. |
+| Hermes Agent | Run `hermes skills install wiztrom/ndata-plugins/skills/ndata`. For discovery through a custom source, use `hermes skills tap add wiztrom/ndata-plugins`. |
+| OpenClaw | Clone this repository and run `openclaw skills install ./skills/ndata --as ndata` in its root. This installs the skill from the checkout. |
 | VS Code with GitHub Copilot, OpenCode, Claude Desktop and Cline | Use the local MCP command below in the client's MCP settings. VS Code uses the top-level key `servers`. |
 | ChatGPT and Claude on the web | Require separate remote connector registrations. The local plugin instructions do not enable web access. |
 
@@ -87,6 +88,58 @@ Replace the path below with the command output. Adapt the server entry to your c
       "command": "node",
       "args": ["/absolute/path/to/node_modules/@ndataio/mcp-server/dist/cli.js", "--profile", "agent"],
       "env": {"NDATA_BASE_URL": "https://api.ndata.io", "NDATA_MAX_CREDITS": "0"}
+    }
+  }
+}
+```
+
+### Host configuration examples
+
+Use the same absolute path, separate connection keys and zero limit from above. Each example assumes secure key injection into the MCP process. Merge settings into existing files and avoid duplicate server entries.
+
+**Hermes Agent** uses `~/.hermes/config.yaml`.
+
+```yaml
+mcp_servers:
+  ndata:
+    command: node
+    args: ["/absolute/path/to/node_modules/@ndataio/mcp-server/dist/cli.js", "--profile", "agent"]
+    env:
+      NDATA_BASE_URL: "https://api.ndata.io"
+      NDATA_MAX_CREDITS: "0"
+```
+
+**OpenClaw** uses `~/.openclaw/openclaw.json` on the gateway.
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "ndata": {
+        "enabled": true,
+        "transport": "stdio",
+        "command": "node",
+        "args": ["/absolute/path/to/node_modules/@ndataio/mcp-server/dist/cli.js", "--profile", "agent"],
+        "env": {"NDATA_BASE_URL": "https://api.ndata.io", "NDATA_MAX_CREDITS": "0"}
+      }
+    }
+  }
+}
+```
+
+**Cursor** can forward the key from the host environment using `${env:NDATA_API_KEY}` as the value for `NDATA_API_KEY` inside the server's `env` object. Keep the reference literal. Never paste the actual value.
+
+**VS Code with GitHub Copilot** can use a masked prompt in the user MCP configuration.
+
+```json
+{
+  "inputs": [{"type":"promptString","id":"ndata-key","description":"Scoped nData connection key","password":true}],
+  "servers": {
+    "ndata": {
+      "type":"stdio",
+      "command":"node",
+      "args":["/absolute/path/to/node_modules/@ndataio/mcp-server/dist/cli.js","--profile","agent"],
+      "env":{"NDATA_BASE_URL":"https://api.ndata.io","NDATA_MAX_CREDITS":"0","NDATA_API_KEY":"${input:ndata-key}"}
     }
   }
 }
